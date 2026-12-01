@@ -1,9 +1,9 @@
-# PuzzleQuest for Android
+# Quest Offscreen for Android
 
-The native Android app for [PuzzleQuest](https://thepuzzlequest.com), the city
+The native Android app for [Quest Offscreen](https://questoffscreen.com), the city
 puzzle experiences: players travel to stops around a city, activate each stop,
 and solve its puzzle, alone or in teams racing each other. This app is written
-in Kotlin with Jetpack Compose against the PuzzleQuest API (version 1), whose
+in Kotlin with Jetpack Compose against the Quest Offscreen API (version 1), whose
 server and web app live in
 [therapypub-puzzlequest](https://github.com/jimevans/therapypub-puzzlequest).
 Why there is a native app, and how it relates to that repository, is in its
@@ -31,7 +31,7 @@ how a race ends, even with the app closed. It never says how many stops a
 quest has.
 Staff and administrators are pointed to the website, where their tools are.
 Options, from the sign-in screen or the account menu, chooses which
-PuzzleQuest server the app uses (below).
+Quest Offscreen server the app uses (below).
 
 ## Requirements
 
@@ -112,12 +112,14 @@ emulator or a phone, or from the command line:
 ./gradlew :app:installDebug
 ```
 
-Every build starts out using <https://thepuzzlequest.com>. To use a server on
+Every build starts out using <https://thepuzzlequest.com>, Quest Offscreen's
+own server; its website, with the support and privacy pages the app links to,
+is <https://play.questoffscreen.com>. To use a server on
 your computer, tap **Options** (the gear) on the sign-in screen and choose
 **This computer** (<http://localhost:3000>; debug builds only). To run a
 server locally, follow the server repository's README ("Local setup"):
 `npm run dev`, then `npm run seed` for sample users (such as `alex`, password
-`puzzlequest sample`) and quests. **Custom** takes any other address; a debug
+`questoffscreen sample`) and quests. **Custom** takes any other address; a debug
 build allows any http or https address, a release build only
 thepuzzlequest.com and its subdomains, over HTTPS. The phone's localhost is
 not the computer's: forward the port to it each time the emulator starts or
@@ -134,7 +136,7 @@ isn't. To point a debug build at a server for one run without changing
 Options, start it with the intent extra `PQ_SERVER_URL`, as the UI tests do:
 
 ```sh
-adb shell am start -n com.thepuzzlequest.puzzlequest/.MainActivity --es PQ_SERVER_URL http://localhost:3970
+adb shell am start -n com.questoffscreen.questoffscreen/.MainActivity --es PQ_SERVER_URL http://localhost:3970
 ```
 
 ## Choosing the server
@@ -145,7 +147,7 @@ The server is a setting, kept in the app's preferences; a debug build's
 an allowlist (https, thepuzzlequest.com or a subdomain, no other port; no user
 name, path, query or fragment), debug builds any http or https address (their
 network security configuration, in `src/debug/`, allows plain HTTP). A custom
-address is reduced to its origin, then checked to be a PuzzleQuest server
+address is reduced to its origin, then checked to be a Quest Offscreen server
 (`ServerCheck` fetches `/api/v1/openapi.json` and reads its title and
 version) before the app switches to it. Each server's session token is kept
 apart (`KeystoreTokenVault`, one entry for each server's origin), so one
@@ -153,7 +155,7 @@ server's token is never sent to another. Switching servers
 (`ServerConnection.switchTo`) asks first when someone is signed in, then
 forgets the old server's token, tells that server the session has ended, and
 makes a new session and API client for the new one; the app rebuilds its
-screens for it. If servers outside PuzzleQuest's domain are wanted later, a
+screens for it. If servers outside Quest Offscreen's domain are wanted later, a
 signed statement of the server's origin could be accepted alongside the
 allowlist (see `ServerAddressPolicy.admit`).
 
@@ -172,7 +174,7 @@ allowlist (see `ServerAddressPolicy.admit`).
   - The API client, generated as it builds from `core/openapi.json` by
     [OpenAPI Generator](https://openapi-generator.tech), into
     `core/build/generated/openapi`. Nothing in it is written by hand.
-  - `src/main/kotlin`: what the screens use: `PuzzleQuestApi` (the calls,
+  - `src/main/kotlin`: what the screens use: `QuestOffscreenApi` (the calls,
     returning the app's own types and throwing `ApiError`), `SessionStore`
     (who is signed in, and its token), `ServerConnection` (the chosen server
     and its session), `LiveUpdateFollower` (following the
@@ -191,7 +193,7 @@ allowlist (see `ServerAddressPolicy.admit`).
 
 ## The brand
 
-The app wears PuzzleQuest's brand, described in the server repository's
+The app wears Quest Offscreen's brand, described in the server repository's
 `brand/README.md`: Material's own controls in the brand's colors (purple
 buttons and links; lavender in dark mode, where filled buttons have
 aubergine text), with the brand's display face, Barlow Condensed Bold, for
@@ -282,7 +284,7 @@ going on to the next stop), reading Markdown, the puzzle master's messages
 hiding), push notifications (reading one, offering them, registering the
 phone, which are shown), which
 server addresses each build allows, checking
-a server is PuzzleQuest's, keeping each server's token apart, switching
+a server is Quest Offscreen's, keeping each server's token apart, switching
 servers, and the Options screen's model, against a fake server
 ([MockWebServer](https://github.com/square/okhttp/tree/master/mockwebserver))
 and a fake websocket, on the coroutine test library's virtual clock.

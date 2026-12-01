@@ -9,7 +9,7 @@
     <!-- The session's token belongs to this phone: it's never backed up or
          moved to another (and its key, in the Android Keystore, couldn't be). -->
     <application
-        android:name=".PuzzleQuestApplication"
+        android:name=".QuestOffscreenApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
@@ -17,14 +17,14 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.PuzzleQuest">
+        android:theme="@style/Theme.QuestOffscreen">
         <!-- Google Play installs the QR code scanner with the app, rather
              than when it's first used. -->
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"
             android:value="barcode_ui" />
         <!-- How Firebase shows a notification that arrives while the app is
-             closed: in PuzzleQuest's channel, with its icon and colour. -->
+             closed: in Quest Offscreen's channel, with its icon and colour. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="quests" />
@@ -35,7 +35,7 @@
             android:name="com.google.firebase.messaging.default_notification_color"
             android:resource="@color/brand_purple" />
         <service
-            android:name=".PuzzleQuestMessagingService"
+            android:name=".QuestOffscreenMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />

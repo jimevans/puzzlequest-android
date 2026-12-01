@@ -1,4 +1,4 @@
-// Runs the PuzzleQuest API server checked out by start-test-server.sh on an
+// Runs the Quest Offscreen API server checked out by start-test-server.sh on an
 // in-memory MongoDB, as the server repository's own browser tests do
 // (e2e/wdio.conf.ts there), and signs up the user the contract and UI tests
 // sign in as, and an administrator, through whom tests make puzzles and
@@ -54,7 +54,7 @@ const server = spawn(process.execPath, [path.join(checkout, "apps/api/dist/app.j
     PATH: process.env.PATH,
     NODE_ENV: "test",
     PQ_RUNTIME_ENVIRONMENT: "development",
-    PQ_MONGODB_URI: mongo.getUri("puzzlequest"),
+    PQ_MONGODB_URI: mongo.getUri("questoffscreen"),
     PQ_PORT: port,
     PQ_BASE_URL: BASE_URL,
   },
@@ -118,7 +118,7 @@ async function promote(userName) {
       env: {
         PATH: process.env.PATH,
         NODE_ENV: "test",
-        PQ_MONGODB_URI: mongo.getUri("puzzlequest"),
+        PQ_MONGODB_URI: mongo.getUri("questoffscreen"),
       },
     }
   );

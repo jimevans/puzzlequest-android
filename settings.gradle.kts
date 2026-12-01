@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PuzzleQuest"
+rootProject.name = "QuestOffscreen"
 include(":app", ":core")
