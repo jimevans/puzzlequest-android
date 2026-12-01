@@ -1,5 +1,5 @@
 #!/bin/bash
-# Pins the app to a release of the PuzzleQuest API: downloads the release's
+# Pins the app to a release of the Quest Offscreen API: downloads the release's
 # description (openapi.json), live-update messages (live-updates.json) and
 # what push notifications carry (push-notifications.json) into api/, records
 # the tag in api/VERSION, and writes the copy the client is generated from,

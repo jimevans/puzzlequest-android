@@ -21,11 +21,11 @@ plugins {
 }
 
 android {
-    namespace = "com.thepuzzlequest.puzzlequest"
+    namespace = "com.questoffscreen.questoffscreen"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.thepuzzlequest.puzzlequest"
+        applicationId = "com.questoffscreen.questoffscreen"
         minSdk = 29
         targetSdk = 37
         // versionName is what people see; versionCode must rise with every

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">PuzzleQuest</string>
+    <string name="app_name" translatable="false">Quest Offscreen</string>
 
     <!-- Checking the session kept from before -->
     <string name="restoring">Signing in…</string>
-    <string name="restore_failed_title">Can\'t reach PuzzleQuest</string>
+    <string name="restore_failed_title">Can\'t reach Quest Offscreen</string>
     <string name="restore_failed_message">Check your internet connection, then try again.</string>
     <string name="try_again">Try again</string>
 
@@ -16,11 +16,11 @@
     <string name="signing_in">Signing in</string>
     <string name="sign_in_wrong_user_name_or_password">That user name and password don\'t match an account. Check them and try again.</string>
     <string name="sign_in_too_many_attempts">Too many attempts to sign in. Wait a few minutes, then try again.</string>
-    <string name="sign_in_invalid_request">PuzzleQuest couldn\'t accept that. Check your user name and password, then try again.</string>
-    <string name="sign_in_unreachable">Can\'t reach PuzzleQuest. Check your internet connection, then try again.</string>
-    <string name="sign_in_unexpected">Something went wrong at PuzzleQuest. Try again in a moment.</string>
+    <string name="sign_in_invalid_request">Quest Offscreen couldn\'t accept that. Check your user name and password, then try again.</string>
+    <string name="sign_in_unreachable">Can\'t reach Quest Offscreen. Check your internet connection, then try again.</string>
+    <string name="sign_in_unexpected">Something went wrong at Quest Offscreen. Try again in a moment.</string>
 
-    <string name="new_sign_up">New to PuzzleQuest? Sign up</string>
+    <string name="new_sign_up">New to Quest Offscreen? Sign up</string>
 
     <!-- Signing up: the fields and wording follow the website's form -->
     <string name="sign_up">Sign up</string>
@@ -41,7 +41,7 @@
     <string name="sms_consent" tools:ignore="TypographyDashes">Checking this box gives The PuzzleQuest Game consent to send you mobile text (SMS) messages. These messages will come from The PuzzleQuest Game number (813-296-5411). The PuzzleQuest Game does not charge for these services, but messaging and data rates from your mobile provider may apply. You may opt out of receiving the messages at any time by replying \"STOP\", or by unchecking this checkbox. See our Privacy Policy for full details.</string>
     <string name="privacy_policy">Privacy Policy</string>
     <!-- Options: heads the links to the server's privacy policy and support page -->
-    <string name="about_puzzlequest">About PuzzleQuest</string>
+    <string name="about_questoffscreen">About Quest Offscreen</string>
     <string name="support">Support</string>
     <string name="field_required">Required.</string>
     <!-- Beneath a password that\'s too short; the shortest allowed, such as 8 -->
@@ -65,7 +65,7 @@
     <string name="deleting_account">Deleting your account</string>
     <string name="delete_account_incorrect_password">That isn\'t your password. Check it and try again.</string>
     <string name="delete_account_too_many_attempts">Too many attempts. Wait a few minutes, then try again.</string>
-    <string name="delete_account_not_possible">This account can\'t be deleted now. Ask PuzzleQuest for help.</string>
+    <string name="delete_account_not_possible">This account can\'t be deleted now. Ask Quest Offscreen for help.</string>
 
     <!-- The player's quests -->
     <string name="your_quests">Your quests</string>
@@ -241,7 +241,7 @@
 
     <!-- Staff and administrators -->
     <string name="website_title">Your tools are on the website</string>
-    <string name="website_note">Signed in as %1$s. This app is for players; staff and administrators use PuzzleQuest on the website.</string>
+    <string name="website_note">Signed in as %1$s. This app is for players; staff and administrators use Quest Offscreen on the website.</string>
     <string name="open_website">Open %1$s</string>
 
     <!-- Options: choosing the server -->
@@ -252,23 +252,23 @@
     <string name="production">Production</string>
     <string name="this_computer">This computer</string>
     <string name="custom">Custom</string>
-    <string name="another_server">Another PuzzleQuest server</string>
+    <string name="another_server">Another Quest Offscreen server</string>
     <string name="server_fixed" translatable="false">Set for this run by the PQ_SERVER_URL intent extra.</string>
     <string name="custom_server">Custom server</string>
     <string name="server_address">Server address</string>
     <string name="use_this_server">Use this server</string>
     <string name="checking_server">Checking the server</string>
-    <string name="server_is_checked">The app checks it\'s a PuzzleQuest server before using it.</string>
-    <string name="only_puzzlequest_servers">This app connects only to PuzzleQuest\'s own servers: thepuzzlequest.com and addresses ending in .thepuzzlequest.com.</string>
+    <string name="server_is_checked">The app checks it\'s a Quest Offscreen server before using it.</string>
+    <string name="only_questoffscreen_servers">This app connects only to Quest Offscreen\'s own servers: thepuzzlequest.com and addresses ending in .thepuzzlequest.com.</string>
     <string name="server_not_an_address">That isn\'t a server\'s address. Enter one such as https://staging.thepuzzlequest.com.</string>
     <string name="server_not_a_web_address">A server\'s address starts with https:// (or http:// for a test server).</string>
     <string name="server_has_user_info">A server\'s address can\'t include a user name or password.</string>
     <string name="server_not_just_the_server">Enter only the server\'s address, with nothing after its name, such as https://staging.thepuzzlequest.com.</string>
-    <string name="server_not_secure">PuzzleQuest\'s servers use secure connections: the address must start with https://.</string>
-    <string name="server_has_port">PuzzleQuest\'s servers don\'t use a port number. Leave out the colon and the number after the name.</string>
+    <string name="server_not_secure">Quest Offscreen\'s servers use secure connections: the address must start with https://.</string>
+    <string name="server_has_port">Quest Offscreen\'s servers don\'t use a port number. Leave out the colon and the number after the name.</string>
     <string name="server_unreachable">Can\'t reach that server. Check the address and your internet connection, then try again.</string>
-    <string name="server_not_puzzlequest">That isn\'t a PuzzleQuest server. Check the address, then try again.</string>
-    <string name="server_unsupported_version">That server runs a version of PuzzleQuest this app can\'t use.</string>
+    <string name="server_not_questoffscreen">That isn\'t a Quest Offscreen server. Check the address, then try again.</string>
+    <string name="server_unsupported_version">That server runs a version of Quest Offscreen this app can\'t use.</string>
     <string name="switch_servers">Switch servers?</string>
     <!-- Such as "Switching to localhost:3000 signs you out of thepuzzlequest.com." -->
     <string name="switch_servers_message">Switching to %1$s signs you out of %2$s.</string>

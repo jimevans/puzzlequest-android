@@ -1,5 +1,5 @@
 #!/bin/bash
-# Starts a real PuzzleQuest API server for the contract and UI tests: the
+# Starts a real Quest Offscreen API server for the contract and UI tests: the
 # server repository at the release the app is pinned to (api/VERSION),
 # checked out into .test-server/, built with Node 24, and run on an
 # in-memory MongoDB with a test player and administrator. It runs in the
@@ -83,7 +83,7 @@ if [[ ! -f "$CHECKOUT/apps/api/dist/app.js" ]]; then
     echo "Installing failed (attempt $attempt of 3); trying again" >&2
     sleep $((attempt * 15))
   done
-  (cd "$CHECKOUT" && run24 npm run build --workspace=@puzzlequest/api)
+  (cd "$CHECKOUT" && run24 npm run build --workspace=apps/api)
 fi
 
 # Node itself, not a wrapper such as fnm's, so that stopping it stops the

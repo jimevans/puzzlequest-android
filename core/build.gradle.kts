@@ -14,7 +14,7 @@ openApiGenerate {
     generatorName.set("kotlin")
     inputSpec.set(file("openapi.json").absolutePath)
     outputDir.set(generatedApi.get().asFile.absolutePath)
-    packageName.set("com.thepuzzlequest.puzzlequest.api")
+    packageName.set("com.questoffscreen.questoffscreen.api")
     // Start afresh each time, so a class the description no longer makes goes.
     cleanupOutput.set(true)
     library.set("jvm-okhttp4")
@@ -50,7 +50,7 @@ tasks.compileKotlin {
 dependencies {
     api(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)
-    // Part of its API: PuzzleQuestApi takes and shares an OkHttpClient.
+    // Part of its API: QuestOffscreenApi takes and shares an OkHttpClient.
     api(libs.okhttp)
     // Text puzzles' Markdown, read into blocks the app draws itself.
     implementation(libs.commonmark)
