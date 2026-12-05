@@ -43,13 +43,6 @@ class ServerCheckTest {
         }
 
     @Test
-    fun `a server released before the rename, under its old name, is accepted`() =
-        runTest {
-            server.respond(200, apiDescription(title = "PuzzleQuest API"))
-            ServerCheck().check(origin)
-        }
-
-    @Test
     fun `any version 1 will do`() =
         runTest {
             server.respond(200, apiDescription(version = "1.7.0"))
@@ -61,6 +54,8 @@ class ServerCheckTest {
         runTest {
             listOf(
                 Triple(200, apiDescription(title = "Pet Store"), "application/json"),
+                // The API's name before the rename, which the pinned release no longer gives.
+                Triple(200, apiDescription(title = "PuzzleQuest API"), "application/json"),
                 Triple(404, """{"error":"not found"}""", "application/json"),
                 Triple(200, "<html><body>Hello</body></html>", "text/html"),
                 Triple(200, """{"info":{}}""", "application/json"),
