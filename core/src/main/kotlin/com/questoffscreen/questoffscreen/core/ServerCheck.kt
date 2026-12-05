@@ -54,7 +54,7 @@ class ServerCheck(
                 // SerializationException is one of these).
                 throw ServerCheckFailed(ServerCheckFailure.NOT_QUEST_OFFSCREEN)
             }
-        if (description.info.title !in API_TITLES) throw ServerCheckFailed(ServerCheckFailure.NOT_QUEST_OFFSCREEN)
+        if (description.info.title != API_TITLE) throw ServerCheckFailed(ServerCheckFailure.NOT_QUEST_OFFSCREEN)
         // Version 1 only grows, so any 1.x will do; a later version would be
         // served under /api/v2, so this shouldn't change.
         if (description.info.version.substringBefore('.') != "1") {
@@ -88,11 +88,8 @@ class ServerCheck(
     }
 
     companion object {
-        /**
-         * The titles Quest Offscreen's API gives itself: its own, and the one
-         * servers released before the rename still give.
-         */
-        val API_TITLES = setOf("Quest Offscreen API", "PuzzleQuest API")
+        /** The title Quest Offscreen's API gives itself. */
+        const val API_TITLE = "Quest Offscreen API"
 
         /** The description is a few hundred kilobytes; anything much larger isn't one. */
         private const val LARGEST_DESCRIPTION = 8L * 1024 * 1024
