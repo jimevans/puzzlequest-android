@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:892145688179:android:bd32b3d14d629aa5cdd406",
+        "android_client_info": {
+          "package_name": "com.questoffscreen.questoffscreen"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPIlGN23yFj-LbZIu44dgEmZjOOaQ5F-A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:892145688179:android:436233ea13d770f7cdd406",
         "android_client_info": {
           "package_name": "com.thepuzzlequest.puzzlequest"
