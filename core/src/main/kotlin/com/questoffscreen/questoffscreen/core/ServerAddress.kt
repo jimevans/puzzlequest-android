@@ -5,9 +5,8 @@ import java.net.URISyntaxException
 
 /**
  * A Quest Offscreen server, by its origin: a scheme, a host, and a port only when
- * it isn't the scheme's usual one, such as https://thepuzzlequest.com. The
- * API is under its `/api/v1`. Its website is at the origin itself, except for
- * Quest Offscreen's own server, whose website is https://play.questoffscreen.com.
+ * it isn't the scheme's usual one, such as https://play.questoffscreen.com.
+ * The API is under its `/api/v1`, and its website is at the origin itself.
  */
 class ServerOrigin private constructor(
     val scheme: String,
@@ -21,16 +20,12 @@ class ServerOrigin private constructor(
 
     /**
      * How the server is named to people: its host, with its port when it has
-     * one, such as staging.thepuzzlequest.com or localhost:3000.
+     * one, such as staging.questoffscreen.com or localhost:3000.
      */
     val displayName: String get() = if (port == null) host else "$host:$port"
 
-    /**
-     * The server's website: for Quest Offscreen's own server, the public site
-     * (the server sends pages opened on its own address there too); for any
-     * other, the origin itself.
-     */
-    val website: String get() = if (this == PRODUCTION) WEBSITE else url
+    /** The server's website, at its origin. */
+    val website: String get() = url
 
     /** The server's privacy policy, on its website. */
     val privacyPolicy: String get() = "$website/policies/privacy.html"
@@ -47,10 +42,7 @@ class ServerOrigin private constructor(
 
     companion object {
         /** Quest Offscreen's own site, the server every build starts with. */
-        val PRODUCTION = ServerOrigin("https", "thepuzzlequest.com", null)
-
-        /** Quest Offscreen's public website, which people visit. */
-        const val WEBSITE = "https://play.questoffscreen.com"
+        val PRODUCTION = ServerOrigin("https", "play.questoffscreen.com", null)
 
         /**
          * A server running on the computer the phone is connected to, as the
@@ -88,7 +80,7 @@ class ServerOrigin private constructor(
             }
             if (uri.rawUserInfo != null) throw ServerAddressRefused(ServerAddressRefusal.HAS_USER_INFO)
             // URI leaves the host null when the part after `//` isn't a host
-            // and port, such as "evil%2ethepuzzlequest.com".
+            // and port, such as "evil%2equestoffscreen.com".
             val host = uri.host?.lowercase()
             if (host.isNullOrEmpty()) throw ServerAddressRefused(ServerAddressRefusal.NOT_AN_ADDRESS)
             val path = uri.rawPath.orEmpty()
@@ -128,7 +120,7 @@ class ServerOrigin private constructor(
 enum class ServerAddressPolicy {
     /**
      * Release builds: only Quest Offscreen's own servers, over HTTPS on the usual
-     * port: thepuzzlequest.com and its subdomains.
+     * port: questoffscreen.com and its subdomains.
      */
     QUEST_OFFSCREEN_DOMAIN,
 
@@ -174,7 +166,7 @@ enum class ServerAddressPolicy {
 
     companion object {
         /** Quest Offscreen's domain; its subdomains are its too. */
-        const val DOMAIN = "thepuzzlequest.com"
+        const val DOMAIN = "questoffscreen.com"
     }
 }
 
@@ -198,7 +190,7 @@ enum class ServerAddressRefusal {
     /** Release builds: it names a port other than HTTPS's usual one. */
     HAS_PORT,
 
-    /** Release builds: it isn't thepuzzlequest.com or one of its subdomains. */
+    /** Release builds: it isn't questoffscreen.com or one of its subdomains. */
     NOT_QUEST_OFFSCREEN_SERVER,
 }
 

@@ -40,7 +40,7 @@ class OptionsUiTest {
 
             compose.onNodeWithTag("sign-in.options").performClick()
             compose.waitFor("options.current", 10_000)
-            compose.onNodeWithTag("options.current").assertTextContains("thepuzzlequest.com")
+            compose.onNodeWithTag("options.current").assertTextContains("play.questoffscreen.com")
             compose.onNodeWithTag("options.server.production").assertIsSelected()
             compose.onNodeWithTag("options.server.custom").assertIsNotSelected()
             // A debug build offers the computer's server.

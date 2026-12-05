@@ -11,7 +11,7 @@ import org.junit.Test
 class KeystoreTokenVaultTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val name = "com.questoffscreen.questoffscreen.test-session"
-    private val staging = ServerOrigin.parse("https://staging.thepuzzlequest.com")
+    private val staging = ServerOrigin.parse("https://staging.questoffscreen.com")
 
     @After
     fun forget() = KeystoreTokenVault(context, name).forgetAll()

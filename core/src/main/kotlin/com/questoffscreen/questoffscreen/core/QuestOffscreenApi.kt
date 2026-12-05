@@ -33,12 +33,12 @@ import java.util.concurrent.TimeUnit
  * description. Every function either returns what the app needs or throws
  * an [ApiError].
  *
- * @param server the site, such as https://thepuzzlequest.com; the API is under
+ * @param server the site, such as https://play.questoffscreen.com; the API is under
  *   its `/api/v1`.
  * @param tokens where the session's token is kept, sent with every request.
  */
 class QuestOffscreenApi(
-    /** The site, such as https://thepuzzlequest.com. */
+    /** The site, such as https://play.questoffscreen.com. */
     val server: String,
     private val tokens: TokenStore,
     http: OkHttpClient = defaultHttpClient,

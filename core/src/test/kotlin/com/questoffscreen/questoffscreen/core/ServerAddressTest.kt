@@ -12,12 +12,12 @@ class ServerOriginTest {
     @Test
     fun `addresses are reduced to their origin`() {
         mapOf(
-            "https://thepuzzlequest.com" to "https://thepuzzlequest.com",
-            "https://thepuzzlequest.com/" to "https://thepuzzlequest.com",
-            "  HTTPS://ThePuzzleQuest.COM  " to "https://thepuzzlequest.com",
-            "thepuzzlequest.com" to "https://thepuzzlequest.com",
-            "staging.thepuzzlequest.com" to "https://staging.thepuzzlequest.com",
-            "https://thepuzzlequest.com:443" to "https://thepuzzlequest.com",
+            "https://questoffscreen.com" to "https://questoffscreen.com",
+            "https://questoffscreen.com/" to "https://questoffscreen.com",
+            "  HTTPS://QuestOffscreen.COM  " to "https://questoffscreen.com",
+            "questoffscreen.com" to "https://questoffscreen.com",
+            "staging.questoffscreen.com" to "https://staging.questoffscreen.com",
+            "https://questoffscreen.com:443" to "https://questoffscreen.com",
             "http://localhost:80/" to "http://localhost",
             "http://localhost:3000" to "http://localhost:3000",
             "http://192.168.1.20:3000" to "http://192.168.1.20:3000",
@@ -27,7 +27,7 @@ class ServerOriginTest {
 
     @Test
     fun `Production and This computer, typed, are those servers`() {
-        assertEquals(ServerOrigin.PRODUCTION, ServerOrigin.parse("https://thepuzzlequest.com/"))
+        assertEquals(ServerOrigin.PRODUCTION, ServerOrigin.parse("https://play.questoffscreen.com/"))
         assertEquals(ServerOrigin.THIS_COMPUTER, ServerOrigin.parse("http://localhost:3000"))
     }
 
@@ -38,28 +38,28 @@ class ServerOriginTest {
             "   " to ServerAddressRefusal.NOT_AN_ADDRESS,
             "https://" to ServerAddressRefusal.NOT_AN_ADDRESS,
             "not an address" to ServerAddressRefusal.NOT_AN_ADDRESS,
-            "https://evil%2ethepuzzlequest.com" to ServerAddressRefusal.NOT_AN_ADDRESS,
-            "https://.thepuzzlequest.com" to ServerAddressRefusal.NOT_AN_ADDRESS,
-            "https://thepuzzlequest..com" to ServerAddressRefusal.NOT_AN_ADDRESS,
-            "https://-x.thepuzzlequest.com" to ServerAddressRefusal.NOT_AN_ADDRESS,
-            "https://thepuzzlequest.com:99999" to ServerAddressRefusal.NOT_AN_ADDRESS,
+            "https://evil%2equestoffscreen.com" to ServerAddressRefusal.NOT_AN_ADDRESS,
+            "https://.questoffscreen.com" to ServerAddressRefusal.NOT_AN_ADDRESS,
+            "https://questoffscreen..com" to ServerAddressRefusal.NOT_AN_ADDRESS,
+            "https://-x.questoffscreen.com" to ServerAddressRefusal.NOT_AN_ADDRESS,
+            "https://questoffscreen.com:99999" to ServerAddressRefusal.NOT_AN_ADDRESS,
             "https://the_puzzlequest.com" to ServerAddressRefusal.NOT_AN_ADDRESS,
-            "ftp://thepuzzlequest.com" to ServerAddressRefusal.NOT_A_WEB_ADDRESS,
-            "javascript://thepuzzlequest.com" to ServerAddressRefusal.NOT_A_WEB_ADDRESS,
-            "https://user@thepuzzlequest.com" to ServerAddressRefusal.HAS_USER_INFO,
-            "https://user:secret@thepuzzlequest.com" to ServerAddressRefusal.HAS_USER_INFO,
-            "https://thepuzzlequest.com@evil.example" to ServerAddressRefusal.HAS_USER_INFO,
-            "https://thepuzzlequest.com/api/v1" to ServerAddressRefusal.NOT_JUST_THE_SERVER,
-            "https://thepuzzlequest.com?x=1" to ServerAddressRefusal.NOT_JUST_THE_SERVER,
-            "https://thepuzzlequest.com/#top" to ServerAddressRefusal.NOT_JUST_THE_SERVER,
+            "ftp://questoffscreen.com" to ServerAddressRefusal.NOT_A_WEB_ADDRESS,
+            "javascript://questoffscreen.com" to ServerAddressRefusal.NOT_A_WEB_ADDRESS,
+            "https://user@questoffscreen.com" to ServerAddressRefusal.HAS_USER_INFO,
+            "https://user:secret@questoffscreen.com" to ServerAddressRefusal.HAS_USER_INFO,
+            "https://questoffscreen.com@evil.example" to ServerAddressRefusal.HAS_USER_INFO,
+            "https://questoffscreen.com/api/v1" to ServerAddressRefusal.NOT_JUST_THE_SERVER,
+            "https://questoffscreen.com?x=1" to ServerAddressRefusal.NOT_JUST_THE_SERVER,
+            "https://questoffscreen.com/#top" to ServerAddressRefusal.NOT_JUST_THE_SERVER,
         ).forEach { (typed, expected) -> assertEquals(typed, expected, refusal { ServerOrigin.parse(typed) }) }
     }
 
     @Test
     fun `it's named by its host, and its port if it has one`() {
         mapOf(
-            "https://thepuzzlequest.com" to "thepuzzlequest.com",
-            "https://staging.thepuzzlequest.com/" to "staging.thepuzzlequest.com",
+            "https://play.questoffscreen.com" to "play.questoffscreen.com",
+            "https://staging.questoffscreen.com/" to "staging.questoffscreen.com",
             "http://localhost:3000" to "localhost:3000",
         ).forEach { (typed, name) -> assertEquals(typed, name, ServerOrigin.parse(typed).displayName) }
     }
@@ -73,16 +73,16 @@ class ServerOriginTest {
             ServerOrigin.parse("http://localhost:3000").privacyPolicy,
         )
         assertEquals(
-            "https://staging.thepuzzlequest.com/policies/support.html",
-            ServerOrigin.parse("https://staging.thepuzzlequest.com").support,
+            "https://staging.questoffscreen.com/policies/support.html",
+            ServerOrigin.parse("https://staging.questoffscreen.com").support,
         )
     }
 
     @Test
-    fun `its website is the public site for Quest Offscreen's own server, and the origin for any other`() {
+    fun `its website is its origin`() {
         assertEquals("https://play.questoffscreen.com", ServerOrigin.PRODUCTION.website)
-        assertEquals("https://play.questoffscreen.com", ServerOrigin.parse("thepuzzlequest.com").website)
-        assertEquals("https://staging.thepuzzlequest.com", ServerOrigin.parse("staging.thepuzzlequest.com").website)
+        assertEquals("https://play.questoffscreen.com", ServerOrigin.parse("play.questoffscreen.com").website)
+        assertEquals("https://staging.questoffscreen.com", ServerOrigin.parse("staging.questoffscreen.com").website)
         assertEquals("http://localhost:3000", ServerOrigin.THIS_COMPUTER.website)
     }
 }
@@ -91,35 +91,37 @@ class ServerAddressPolicyTest {
     @Test
     fun `release builds allow Quest Offscreen's own servers over HTTPS`() {
         listOf(
-            "https://thepuzzlequest.com",
-            "thepuzzlequest.com",
-            "https://staging.thepuzzlequest.com",
-            "https://a.b.thepuzzlequest.com",
-            "https://THEPUZZLEQUEST.COM:443/",
+            "https://questoffscreen.com",
+            "questoffscreen.com",
+            "https://play.questoffscreen.com",
+            "https://staging.questoffscreen.com",
+            "https://a.b.questoffscreen.com",
+            "https://QUESTOFFSCREEN.COM:443/",
         ).forEach { typed ->
             assertEquals(typed, "https", ServerAddressPolicy.QUEST_OFFSCREEN_DOMAIN.check(typed).scheme)
         }
+        ServerAddressPolicy.QUEST_OFFSCREEN_DOMAIN.admit(ServerOrigin.PRODUCTION)
     }
 
     @Test
     fun `release builds refuse anything else`() {
         mapOf(
-            "http://thepuzzlequest.com" to ServerAddressRefusal.NOT_SECURE,
-            "http://staging.thepuzzlequest.com" to ServerAddressRefusal.NOT_SECURE,
-            "https://thepuzzlequest.com:8443" to ServerAddressRefusal.HAS_PORT,
-            "https://staging.thepuzzlequest.com:3000" to ServerAddressRefusal.HAS_PORT,
-            "https://thepuzzlequest.com.evil.example" to ServerAddressRefusal.NOT_QUEST_OFFSCREEN_SERVER,
-            "https://evilthepuzzlequest.com" to ServerAddressRefusal.NOT_QUEST_OFFSCREEN_SERVER,
-            "https://thepuzzlequest.co" to ServerAddressRefusal.NOT_QUEST_OFFSCREEN_SERVER,
-            "https://thepuzzlequest.com." to ServerAddressRefusal.NOT_AN_ADDRESS,
+            "http://questoffscreen.com" to ServerAddressRefusal.NOT_SECURE,
+            "http://staging.questoffscreen.com" to ServerAddressRefusal.NOT_SECURE,
+            "https://questoffscreen.com:8443" to ServerAddressRefusal.HAS_PORT,
+            "https://staging.questoffscreen.com:3000" to ServerAddressRefusal.HAS_PORT,
+            "https://questoffscreen.com.evil.example" to ServerAddressRefusal.NOT_QUEST_OFFSCREEN_SERVER,
+            "https://evilquestoffscreen.com" to ServerAddressRefusal.NOT_QUEST_OFFSCREEN_SERVER,
+            "https://questoffscreen.co" to ServerAddressRefusal.NOT_QUEST_OFFSCREEN_SERVER,
+            "https://questoffscreen.com." to ServerAddressRefusal.NOT_AN_ADDRESS,
             "https://example.com" to ServerAddressRefusal.NOT_QUEST_OFFSCREEN_SERVER,
             "https://localhost" to ServerAddressRefusal.NOT_QUEST_OFFSCREEN_SERVER,
             "http://localhost:3000" to ServerAddressRefusal.NOT_SECURE,
             "https://203.0.113.7" to ServerAddressRefusal.NOT_QUEST_OFFSCREEN_SERVER,
             "https://[2001:db8::1]" to ServerAddressRefusal.NOT_QUEST_OFFSCREEN_SERVER,
-            "https://user@thepuzzlequest.com" to ServerAddressRefusal.HAS_USER_INFO,
-            "https://thepuzzlequest.com?next=evil.example" to ServerAddressRefusal.NOT_JUST_THE_SERVER,
-            "https://thepuzzlequest.com#evil.example" to ServerAddressRefusal.NOT_JUST_THE_SERVER,
+            "https://user@questoffscreen.com" to ServerAddressRefusal.HAS_USER_INFO,
+            "https://questoffscreen.com?next=evil.example" to ServerAddressRefusal.NOT_JUST_THE_SERVER,
+            "https://questoffscreen.com#evil.example" to ServerAddressRefusal.NOT_JUST_THE_SERVER,
         ).forEach { (typed, expected) ->
             assertEquals(typed, expected, refusal { ServerAddressPolicy.QUEST_OFFSCREEN_DOMAIN.check(typed) })
         }
@@ -131,8 +133,8 @@ class ServerAddressPolicyTest {
             "http://localhost:3000",
             "http://192.168.1.20:3000",
             "https://example.com",
-            "http://thepuzzlequest.com",
-            "https://thepuzzlequest.com:8443",
+            "http://questoffscreen.com",
+            "https://questoffscreen.com:8443",
             "http://[::1]:3000",
         ).forEach { ServerAddressPolicy.ANY_ADDRESS.check(it) }
     }
