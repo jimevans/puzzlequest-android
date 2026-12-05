@@ -11,7 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-val staging = ServerOrigin.parse("https://staging.thepuzzlequest.com")
+val staging = ServerOrigin.parse("https://staging.questoffscreen.com")
 
 /** A description such as a server's `/api/v1/openapi.json`, cut down to what the check reads. */
 fun apiDescription(
@@ -259,7 +259,7 @@ class OptionsModelTest : ServersTest() {
             connection().switchTo(staging)
             val (model, _) = model()
             assertEquals(ServerChoice.CUSTOM, model.state.value.choice)
-            assertEquals("https://staging.thepuzzlequest.com", model.state.value.customAddress)
+            assertEquals("https://staging.questoffscreen.com", model.state.value.customAddress)
         }
 
     @Test
@@ -349,7 +349,7 @@ class OptionsModelTest : ServersTest() {
         runTest {
             val (model, connection) = model()
             model.choose(ServerChoice.CUSTOM)
-            model.editCustomAddress("thepuzzlequest.com")
+            model.editCustomAddress("play.questoffscreen.com")
             val session = connection.session
             model.useCustomAddress()
             assertSame(session, connection.session)

@@ -315,7 +315,7 @@ private fun CustomServer(
             value = state.customAddress,
             onValueChange = model::editCustomAddress,
             label = { Text(stringResource(R.string.server_address)) },
-            placeholder = { Text("https://staging.thepuzzlequest.com") },
+            placeholder = { Text("https://staging.questoffscreen.com") },
             singleLine = true,
             enabled = !isFixed,
             keyboardOptions =

@@ -186,8 +186,8 @@ class LiveUpdateTest {
     fun `the websocket is on the API's site, encrypted when the site is`() {
         val tokens = InMemoryTokenStore()
         assertEquals(
-            "wss://thepuzzlequest.com/api/v1/updates",
-            QuestOffscreenApi("https://thepuzzlequest.com", tokens).liveUpdatesUrl,
+            "wss://play.questoffscreen.com/api/v1/updates",
+            QuestOffscreenApi("https://play.questoffscreen.com", tokens).liveUpdatesUrl,
         )
         assertEquals(
             "ws://localhost:3000/api/v1/updates",

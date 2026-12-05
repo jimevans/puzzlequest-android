@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.update
 
 /** The servers the Options screen offers. */
 enum class ServerChoice {
-    /** https://thepuzzlequest.com. */
+    /** https://play.questoffscreen.com. */
     PRODUCTION,
 
     /** http://localhost:3000, in debug builds. */

@@ -112,16 +112,15 @@ emulator or a phone, or from the command line:
 ./gradlew :app:installDebug
 ```
 
-Every build starts out using <https://thepuzzlequest.com>, Quest Offscreen's
-own server; its website, with the support and privacy pages the app links to,
-is <https://play.questoffscreen.com>. To use a server on
-your computer, tap **Options** (the gear) on the sign-in screen and choose
+Every build starts out using <https://play.questoffscreen.com>, Quest
+Offscreen's own server, whose website has the support and privacy pages the
+app links to. To use a server on your computer, tap **Options** (the gear) on the sign-in screen and choose
 **This computer** (<http://localhost:3000>; debug builds only). To run a
 server locally, follow the server repository's README ("Local setup"):
 `npm run dev`, then `npm run seed` for sample users (such as `alex`, password
 `questoffscreen sample`) and quests. **Custom** takes any other address; a debug
 build allows any http or https address, a release build only
-thepuzzlequest.com and its subdomains, over HTTPS. The phone's localhost is
+questoffscreen.com and its subdomains, over HTTPS. The phone's localhost is
 not the computer's: forward the port to it each time the emulator starts or
 the phone is plugged in:
 
@@ -144,7 +143,7 @@ adb shell am start -n com.questoffscreen.questoffscreen/.MainActivity --es PQ_SE
 The server is a setting, kept in the app's preferences; a debug build's
 `PQ_SERVER_URL` overrides it for that run without changing it.
 `ServerAddressPolicy` decides which addresses a build may use: release builds
-an allowlist (https, thepuzzlequest.com or a subdomain, no other port; no user
+an allowlist (https, questoffscreen.com or a subdomain, no other port; no user
 name, path, query or fragment), debug builds any http or https address (their
 network security configuration, in `src/debug/`, allows plain HTTP). A custom
 address is reduced to its origin, then checked to be a Quest Offscreen server

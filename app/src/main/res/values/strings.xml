@@ -259,18 +259,18 @@
     <string name="use_this_server">Use this server</string>
     <string name="checking_server">Checking the server</string>
     <string name="server_is_checked">The app checks it\'s a Quest Offscreen server before using it.</string>
-    <string name="only_questoffscreen_servers">This app connects only to Quest Offscreen\'s own servers: thepuzzlequest.com and addresses ending in .thepuzzlequest.com.</string>
-    <string name="server_not_an_address">That isn\'t a server\'s address. Enter one such as https://staging.thepuzzlequest.com.</string>
+    <string name="only_questoffscreen_servers">This app connects only to Quest Offscreen\'s own servers: questoffscreen.com and addresses ending in .questoffscreen.com.</string>
+    <string name="server_not_an_address">That isn\'t a server\'s address. Enter one such as https://staging.questoffscreen.com.</string>
     <string name="server_not_a_web_address">A server\'s address starts with https:// (or http:// for a test server).</string>
     <string name="server_has_user_info">A server\'s address can\'t include a user name or password.</string>
-    <string name="server_not_just_the_server">Enter only the server\'s address, with nothing after its name, such as https://staging.thepuzzlequest.com.</string>
+    <string name="server_not_just_the_server">Enter only the server\'s address, with nothing after its name, such as https://staging.questoffscreen.com.</string>
     <string name="server_not_secure">Quest Offscreen\'s servers use secure connections: the address must start with https://.</string>
     <string name="server_has_port">Quest Offscreen\'s servers don\'t use a port number. Leave out the colon and the number after the name.</string>
     <string name="server_unreachable">Can\'t reach that server. Check the address and your internet connection, then try again.</string>
     <string name="server_not_questoffscreen">That isn\'t a Quest Offscreen server. Check the address, then try again.</string>
     <string name="server_unsupported_version">That server runs a version of Quest Offscreen this app can\'t use.</string>
     <string name="switch_servers">Switch servers?</string>
-    <!-- Such as "Switching to localhost:3000 signs you out of thepuzzlequest.com." -->
+    <!-- Such as "Switching to localhost:3000 signs you out of play.questoffscreen.com." -->
     <string name="switch_servers_message">Switching to %1$s signs you out of %2$s.</string>
     <string name="switch_and_sign_out">Switch and sign out</string>
     <string name="cancel">Cancel</string>
