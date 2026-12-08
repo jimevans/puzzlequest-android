@@ -43,11 +43,12 @@ Quest Offscreen server the app uses (below).
   `/Applications/Android Studio.app/Contents/jbr/Contents/Home`) and either
   `ANDROID_HOME` or `sdk.dir` in `local.properties` to the SDK; Android Studio
   writes `local.properties` itself.
-- **Node.js 24, through [fnm](https://github.com/Schniz/fnm)**, only for the
+- **Node.js, through [fnm](https://github.com/Schniz/fnm)**, only for the
   contract and UI tests, which run the real API server, and for
-  `scripts/brand-drawables.mjs`. Install it as the server repository's README
-  says; the scripts here use `fnm exec --using=24`, or the `node` on your
-  `PATH` if fnm isn't installed.
+  `scripts/brand-drawables.mjs`: the version the pinned server release runs
+  on, in `api/.nvmrc` (26 from server 1.6.0). Install it with
+  `fnm install $(cat api/.nvmrc)`; the scripts here use `fnm exec --using=`
+  that version, or the `node` on your `PATH` if fnm isn't installed.
 - **jq** and the **GitHub CLI** (`gh`), only for moving to a new API release.
   macOS includes jq.
 
@@ -186,7 +187,8 @@ allowlist (see `ServerAddressPolicy.admit`).
   - `src/test`: unit tests. `src/contractTest`: tests against a real server.
 - `api/`: the pinned API release: its description (`openapi.json`), its
   live-update messages (`live-updates.json`), what push notifications carry
-  (`push-notifications.json`), and its tag (`VERSION`).
+  (`push-notifications.json`), the Node.js version it runs on (`.nvmrc`, the
+  release's own), and its tag (`VERSION`).
 - `scripts/`: moving to a new API release, running the test server, and
   making the brand's drawables.
 
@@ -291,7 +293,8 @@ and a fake websocket, on the coroutine test library's virtual clock.
 ### The test server
 
 The contract and UI tests run against a real server: the server repository
-at the release in `api/VERSION`, on an in-memory database, with a test user.
+at the release in `api/VERSION`, run on the Node version its `.nvmrc` names,
+on an in-memory database, with a test user.
 
 ```sh
 scripts/start-test-server.sh    # clones, builds and starts it in the background
