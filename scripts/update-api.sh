@@ -1,9 +1,11 @@
 #!/bin/bash
 # Pins the app to a release of the Quest Offscreen API: downloads the release's
-# description (openapi.json), live-update messages (live-updates.json) and
-# what push notifications carry (push-notifications.json) into api/, records
-# the tag in api/VERSION, and writes the copy the client is generated from,
-# core/openapi.json (see scripts/client-openapi.jq for what it changes).
+# description (openapi.json), live-update messages (live-updates.json),
+# what push notifications carry (push-notifications.json) and the Node.js
+# version the release runs on (its .nvmrc, as api/.nvmrc, which the test
+# server and CI use) into api/, records the tag in api/VERSION, and writes
+# the copy the client is generated from, core/openapi.json (see
+# scripts/client-openapi.jq for what it changes).
 #
 #   scripts/update-api.sh v1.1.2     # move to that release
 #   scripts/update-api.sh            # re-apply the changes to the pinned one
@@ -26,8 +28,10 @@ if [[ $# -eq 1 ]]; then
   trap 'rm -rf "$download"' EXIT
   gh release download "$1" --repo "$REPOSITORY" --pattern openapi.json \
     --pattern live-updates.json --pattern push-notifications.json --dir "$download"
+  gh api "repos/$REPOSITORY/contents/.nvmrc?ref=$1" \
+    -H "Accept: application/vnd.github.raw+json" > "$download/.nvmrc"
   mv "$download/openapi.json" "$download/live-updates.json" \
-    "$download/push-notifications.json" "$API/"
+    "$download/push-notifications.json" "$download/.nvmrc" "$API/"
   echo "$1" > "$API/VERSION"
 fi
 

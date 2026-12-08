@@ -29,10 +29,11 @@ jobs:
       # Gradle, its downloads and its build cache, kept between runs; it also
       # checks the wrapper is Gradle's own.
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-      # The test server is the API's own repository, which runs on Node 24.
+      # The test server is the API's own repository, at the pinned release,
+      # which runs on the Node version in its .nvmrc (copied to api/.nvmrc).
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 24
+          node-version-file: api/.nvmrc
           # npm's downloads for the test server, kept between runs: they
           # change only when the app moves to another release of the API.
           cache: npm
