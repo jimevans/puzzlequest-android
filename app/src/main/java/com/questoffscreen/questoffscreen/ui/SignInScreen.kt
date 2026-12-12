@@ -95,7 +95,7 @@ fun SignInScreen(
                 if (server != ServerOrigin.PRODUCTION) ServerNote(server)
                 OutlinedTextField(
                     state = userName,
-                    label = { Text(stringResource(R.string.user_name)) },
+                    label = { Text(stringResource(R.string.sign_in_user_name)) },
                     lineLimits = TextFieldLineLimits.SingleLine,
                     keyboardOptions =
                         KeyboardOptions(

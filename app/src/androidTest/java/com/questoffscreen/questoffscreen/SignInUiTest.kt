@@ -62,12 +62,16 @@ class SignInUiTest {
     @Test
     fun wrongPasswordIsExplained() {
         launchApp().use {
+            compose.waitFor("sign-in.user-name")
+            compose
+                .onNodeWithTag("sign-in.user-name")
+                .assert(hasText("User name or email"))
             // A user name of its own, since failed sign-ins are limited per name.
             compose.signIn(TestServer.unique("nobody"), "wrong")
             compose.waitFor("sign-in.error")
             compose
                 .onNodeWithTag("sign-in.error")
-                .assertTextEquals("That user name and password don't match an account. Check them and try again.")
+                .assertTextEquals("Those sign-in details don't match an account. Check them and try again.")
         }
     }
 
@@ -107,7 +111,12 @@ class SignInUiTest {
             compose
                 .onNodeWithTag("sign-up.sms-consent")
                 .performScrollTo()
-                .assert(hasText("Checking this box gives The PuzzleQuest Game consent", substring = true))
+                .assert(
+                    hasText(
+                        "Checking this box gives Quest Offscreen by The PuzzleQuest Game consent",
+                        substring = true,
+                    ),
+                )
             compose.typeThenTap("sign-up.email", "$userName@example.com", "sign-up.submit")
             compose.waitFor("home.list")
             compose.waitFor("email-reminder.send")
@@ -132,7 +141,7 @@ class SignInUiTest {
             compose.waitFor("sign-in.error")
             compose
                 .onNodeWithTag("sign-in.error")
-                .assertTextEquals("That user name and password don't match an account. Check them and try again.")
+                .assertTextEquals("Those sign-in details don't match an account. Check them and try again.")
         }
     }
 
